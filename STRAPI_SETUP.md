@@ -231,7 +231,7 @@ Create a collection type `project` (API ID: `project`, plural `projects`) with *
 | `excerpt`   | Text (Long)          | ✅       | ✅        | One-liner for list rows                                |
 | `body`      | Rich text (Markdown) | ✅       | ✅        | The case study                                         |
 | `year`      | Number (Integer)     | ✅       |           |                                                        |
-| `status`    | Enumeration          | ✅       |           | `live`, `wip`, `archived`                              |
+| `projectStatus` | Enumeration     | ✅       |           | `live`, `wip`, `archived`. Strapi reserves `status` for draft/published |
 | `stack`     | JSON                 |          |           | String array, e.g. `["Python", "LLM"]`                 |
 | `githubUrl` | Text (Short)         |          |           | Optional                                                |
 | `demoUrl`   | Text (Short)         |          |           | Optional                                                |

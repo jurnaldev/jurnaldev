@@ -118,6 +118,25 @@ describe("optional Strapi project collection", () => {
     )
   }
 
+  it("maps projectStatus onto status", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            data: [{ projectStatus: "live", title: "Jurnal" }],
+            meta: { pagination: {} },
+          }),
+        ),
+      ),
+    )
+
+    const projects = await getProjects("en")
+
+    expect(projects[0]?.status).toBe("live")
+    expect(projects[0]).not.toHaveProperty("projectStatus")
+  })
+
   it("returns an empty project list when the collection is missing", async () => {
     stubResponse(404, "Not Found")
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined)

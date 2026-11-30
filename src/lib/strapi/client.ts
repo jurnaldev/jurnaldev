@@ -2,6 +2,7 @@ import type {
   StrapiArticle,
   StrapiArticleSummary,
   StrapiProject,
+  ProjectStatus,
   StrapiLandingPage,
   StrapiSocialLink,
   StrapiListResponse,
@@ -155,6 +156,15 @@ export async function getRelatedArticles(
 
 // --- Project queries ---
 
+type StrapiProjectRecord = Omit<StrapiProject, "status"> & {
+  projectStatus: ProjectStatus
+}
+
+function normalizeProject(record: StrapiProjectRecord): StrapiProject {
+  const { projectStatus, ...project } = record
+  return { ...project, status: projectStatus }
+}
+
 async function optionalProjectRead<T>(
   read: () => Promise<T>,
   emptyValue: T,
@@ -184,11 +194,11 @@ export async function getProjects(
   if (options?.featured) params.set("filters[featured][$eq]", "true")
 
   return optionalProjectRead(async () => {
-    const res = await strapiFetch<StrapiListResponse<StrapiProject>>(
+    const res = await strapiFetch<StrapiListResponse<StrapiProjectRecord>>(
       `/projects?${params.toString()}`,
       { next: { revalidate: 60, tags: ["projects"] } },
     )
-    return res.data
+    return res.data.map(normalizeProject)
   }, [])
 }
 
@@ -205,11 +215,12 @@ export async function getProjectBySlug(
   })
 
   return optionalProjectRead(async () => {
-    const res = await strapiFetch<StrapiListResponse<StrapiProject>>(
+    const res = await strapiFetch<StrapiListResponse<StrapiProjectRecord>>(
       `/projects?${params.toString()}`,
       { next: { revalidate: 60, tags: [`project:${slug}`] } },
     )
-    return res.data[0] ?? null
+    const project = res.data[0]
+    return project ? normalizeProject(project) : null
   }, null)
 }
 
