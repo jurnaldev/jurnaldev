@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Link2, Twitter, Linkedin } from "lucide-react"
+import { Check, Link2 } from "lucide-react"
 import { useLang } from "@/contexts/lang-context"
+import { SiX } from "@icons-pack/react-simple-icons"
+import LinkedInIcon from "../ui/linkedin-icon"
 
 const labels = {
   en: { share: "Share", copied: "Copied!", copyLink: "Copy link" },
@@ -101,7 +103,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           e.currentTarget.style.borderColor = "var(--border)"
         }}
       >
-        <Twitter size={12} strokeWidth={2} />
+        <SiX size={12} strokeWidth={2} />
         <span>Twitter</span>
       </a>
       <a
@@ -119,7 +121,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           e.currentTarget.style.borderColor = "var(--border)"
         }}
       >
-        <Linkedin size={12} strokeWidth={2} />
+        <LinkedInIcon size={12} strokeWidth={2} />
         <span>LinkedIn</span>
       </a>
     </div>

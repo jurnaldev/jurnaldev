@@ -1,4 +1,4 @@
-import { Instagram } from "lucide-react"
+import { SiInstagram } from "@icons-pack/react-simple-icons"
 
 export function InstagramEmbed({ url }: { url: string }) {
   // Extract reel ID from URL for display
@@ -33,7 +33,7 @@ export function InstagramEmbed({ url }: { url: string }) {
           color: "#fff",
         }}
       >
-        <Instagram size={22} strokeWidth={2} />
+        <SiInstagram size={22} strokeWidth={2} />
       </div>
       <div>
         <div
