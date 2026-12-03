@@ -1,2 +1,4 @@
+# Archive 478c831438 ships nodejs_26 at 26.14.0. The default Nixpacks archive stops at Node 22.11.
 [phases.setup]
-nixPkgs = ["nodejs_20", "pnpm"]
+nixpkgsArchive = "478c8314389ef60a6286b825d8ab363ab62f73bd"
+nixPkgs = ["nodejs_26", "pnpm"]
